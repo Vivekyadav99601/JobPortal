@@ -1,89 +1,122 @@
 import React, { useState } from "react";
-import contactUsImage from "../assets/contactUs.jpg";
+import thinking from "../assets/person-thinking.jpg";
 
-const Contact =() =>{
- const [loginData , setLoginData] =useState({
-    name:"",
-    email:"",
-    subject:"",
-    message:"",
- });
+const Contact = () => {
+  const [contactData, setContactData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
 
- const handleChange =(e) =>{
-    const  {name, value} = e.target;
-    
-    setLoginData((prev) =>({...prev , [name]:value}));
- };
+  const [loading, setLoading] = useState(false);
 
- const handleSubmit =(e) =>{
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setContactData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = (e) => {
     e.preventDefault();
-    console.log(loginData);
-    
-    setLoginData({
-    name:"",
-    email:"",
-    subject:"",
-    message:"",
- });
- }
- 
+    setLoading(true);
 
-    return(
-        <>
-       <div className="container flex rounded w-[900px] mx-auto mt-[100px] ">
-        <div className="w-1/2"><img src={contactUsImage} className="h-full " /></div>
-        <div className="flex flex-col gap-3  text-center  w-1/2 bg-gray-200 ">
-           <h2 className="text-xl font-bold m-3  text-center">GET IN TOUCH WITH US </h2>
-           <div className="flex gap-3 ">
-            <label className="1/4 inline-block " htmlFor="name">Name:</label>
-            <input type="text" 
-            id="name"
-            name="name"
-            placeholder="Enter Your Name"
-            value={loginData.name}
-            onChange={handleChange}
-            required 
-            className="w-3/4 border px-2 rounded "/>
-           </div>
-          <div className="flex gap-3 justify-center ">
-            <label className="1/4 inline-block" htmlFor="email">Email:</label>
-            <input type="text" 
-            id="email"
-            name="email"
-            placeholder="Enter Your Email"
-            value={loginData.email}
-            onChange={handleChange}
-            required 
-            className="w-3/4 border px-2 rounded "/>
-           </div>
-          <div className="flex gap-3 justify-center ">
-            <label className="1/4 inline-block" htmlFor="subject">Subject:</label>
-            <input type="text" 
-            id="subject"
-            name="subject"
-            placeholder="Write Your subject here..."
-            value={loginData.subject}
-            onChange={handleChange}
-            required 
-            className="w-3/4 border px-2 rounded "/>
-           </div>
-              <div className=" gap-3 justify-center ">
-            <label className="1/4 block text-left" htmlFor="message">Message:</label>
-           <textarea 
-           name="message"
-            id="message"
-            required
-            value={loginData.message}
-            onChange={handleChange}
-             className="border w-22/25 m-3"></textarea>
-           </div>
-           <div>
-            <button className="bg-blue-400 w-1/3 " onClick={handleSubmit}>submit</button>
-           </div>
+    setTimeout(() => {
+      console.log(contactData);
+      setContactData({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+      });
+      setLoading(false);
+    }, 2000);
+  };
+
+  return (
+    <div className="min-h-[91vh] bg-gradient-to-br from-blue-50 to-blue-100 flex justify-center items-center py-10 px-2">
+      <div className="w-full max-w-5xl bg-white rounded-2xl shadow-xl p-8 ">
+        <div className="grid md:flex gap-8 items-center ">
+          <div className="w-full md:w-1/2">
+            <img
+              src={thinking}
+              alt="Person thinking"
+              className="w-full h-full object-cover rounded-xl "
+            />
+          </div>
+          <div className="w-full md:w-1/2">
+            <h1 className="font-bold italic text-3xl mb-5 text-blue-700">
+              Get in Touch with us
+            </h1>
+            <form className="flex flex-col gap-5 bg-blue-50 p-6 rounded-xl shadow-inner">
+              <div>
+                <label className="block text-gray-700 font-semibold mb-1">
+                  Name
+                </label>
+                <input
+                  type="text"
+                  name="name"
+                  required
+                  value={contactData.name}
+                  onChange={handleChange}
+                  placeholder="Your Name"
+                  className="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
+                />
+              </div>
+              <div>
+                <label className="block text-gray-700 font-semibold mb-1">
+                  Email
+                </label>
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  value={contactData.email}
+                  onChange={handleChange}
+                  placeholder="you@email.com"
+                  className="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
+                />
+              </div>
+              <div>
+                <label className="block text-gray-700 font-semibold mb-1">
+                  Subject
+                </label>
+                <input
+                  type="text"
+                  name="subject"
+                  required
+                  value={contactData.subject}
+                  onChange={handleChange}
+                  placeholder="What is it about"
+                  className="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
+                />
+              </div>
+              <div>
+                <label className="block text-gray-700 font-semibold mb-1">
+                  Message
+                </label>
+                <textarea
+                  name="message"
+                  rows="2"
+                  required
+                  value={contactData.message}
+                  onChange={handleChange}
+                  placeholder="Type your message..."
+                  className="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
+                />
+              </div>
+              <button
+                type="submit"
+                className="bg-blue-600 text-white py-2 px-4 rounded-lg font-semibold hover:bg-blue-700 transition-colors shadow"
+                onClick={handleSubmit}
+              >
+                {loading ? "Sending..." : "Send Message"}
+              </button>
+            </form>
+          </div>
         </div>
-       
-       </div>
-        </>
-    )
-}
+      </div>
+    </div>
+  );
+};
+
 export default Contact;
